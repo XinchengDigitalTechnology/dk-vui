@@ -1,4 +1,5 @@
 import { defineComponent } from 'vue'
+import type { PropType } from 'vue'
 
 /**
  * dk-vui 组件 - 导入数据
@@ -21,7 +22,9 @@ export default /*#__PURE__*/ defineComponent(
       auth: String,
       title: String,
       multiple: Boolean,
-      templateLink: [String, Object],
+      templateLink: [String, Object, Function] as PropType<
+        string | File | Blob | (() => string | Promise<string>)
+      >,
       templateName: String,
       xlsxMatch: Object,
       onChange: Function,

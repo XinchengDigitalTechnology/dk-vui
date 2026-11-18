@@ -26,7 +26,7 @@ const props = defineProps({
   listType: { type: Array, default: () => [...defaultImportFileTypes] }, // 后端上传允许的文件扩展名
   multiple: { type: Boolean, default: () => GlobalConfig.importDataBase.multiple }, // 是否允许多文件
   showSubmit: { type: Boolean, default: false }, // 自动提交时是否仍显示保存按钮
-  templateLink: { type: [String, Object], default: '' }, // 模板远程链接或本地 File/Blob
+  templateLink: { type: [String, Object, Function], default: '' }, // 模板链接、本地 File/Blob 或返回链接的函数
   templateName: { type: String, default: () => GlobalConfig.importDataBase.templateName }, // 模板名称
   xlsxMatch: { type: Object, default: () => ({}) }, // xlsx 表头与提交字段的映射
   onChange: { type: Function, default: null }, // 文件处理回调
@@ -56,12 +56,23 @@ const handleOpen = () => {
 }
 
 const handleDownloadTemplate = async () => {
-  if (!props.templateLink) {
+  let source = props.templateLink
+  if (typeof source === 'function') {
+    try {
+      const link = await source()
+      source = typeof link === 'string' && link.trim() ? link : ''
+    } catch {
+      ElMessage.error('获取模板链接失败')
+      return
+    }
+  }
+
+  if (!source) {
     ElMessage.warning('请配置模板文件或链接')
     return
   }
-  const filename = props.templateName || getFileName(props.templateLink)
-  await downloadTemplate(props.templateLink, filename)
+  const filename = props.templateName || getFileName(source)
+  await downloadTemplate(source, filename)
 }
 
 const triggerAutoSubmit = () => {

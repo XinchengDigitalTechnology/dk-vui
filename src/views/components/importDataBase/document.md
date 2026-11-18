@@ -30,12 +30,25 @@
 
 ## 模板文件
 
-`templateLink` 支持传入远程 URL 字符串，也支持传入本地 `File` 或 `Blob` 对象。
+`templateLink` 支持远程 URL 字符串、本地 `File` 或 `Blob`，以及同步或异步返回 URL 字符串的无参函数。
 
 远程模板：
 
 ```js
 const templateLink = 'https://example.com/templates/user-import.xlsx'
+```
+
+需要从接口动态获取链接时，可以传入异步函数。组件在点击「下载模板」后调用函数，等链接返回再下载。
+
+```js
+const getTemplateLink = async () => {
+  const res = await getImportTemplateApi()
+  return res.data.url
+}
+```
+
+```html
+<VImportDataBase :template-link="getTemplateLink" />
 ```
 
 本地模板文件：
@@ -140,7 +153,7 @@ const uploadImportFile = async formData => {
 | listType | 后端上传允许的文件扩展名 | string[] | `['xlsx', 'xls']` |
 | multiple | 是否允许多文件导入 | boolean | false |
 | showSubmit | 自动提交时是否仍显示保存按钮，优先级高于 `autoSubmit` 的隐藏逻辑 | boolean | false |
-| templateLink | 模板远程链接或本地模板文件 | string / File / Blob | - |
+| templateLink | 模板链接、本地模板文件或返回链接的函数 | `string` / `File` / `Blob` / `() => string \| Promise<string>` | - |
 | templateName | 模板下载文件名 | string | 导入模板.xlsx |
 | xlsxMatch | xlsx 表头与提交字段的映射对象 | object | {} |
 | onChange | 文件处理回调；前端解析时接收 `(data, callback, context)`，后端上传时接收 `({ file, files })` | function | - |
