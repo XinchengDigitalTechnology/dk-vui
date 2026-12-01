@@ -27,7 +27,7 @@ watch(
 )
 
 onActivated(() => {
-  if(props.bodyRect.scrollLeft) {
+  if (props.bodyRect.scrollLeft) {
     scrollRef.value.scrollTop = props.bodyRect.scrollLeft
   }
 })
@@ -47,11 +47,12 @@ const style = computed(() => {
   <div v-if="bodyRect.scrollWidth > bodyRect.clientWidth" class="v-HScroll" :style="style">
     <div class="v-HScroll-wrapper">
       <div class="v-HScroll-mouse">
-        <svg class="v-HScroll-mouse-icon" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg"
-          xmlns:xlink="http://www.w3.org/1999/xlink">
+        <svg class="v-HScroll-mouse-icon" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"
+          xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
           <title>shubiao</title>
           <g id="权限" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-            <g id="鼠标滑动滚轮内容横向移动-收起效果" transform="translate(-1036.000000, -1048.000000)" fill="currentColor" fill-rule="nonzero">
+            <g id="鼠标滑动滚轮内容横向移动-收起效果" transform="translate(-1036.000000, -1048.000000)" fill="currentColor"
+              fill-rule="nonzero">
               <g id="编组-7" transform="translate(1035.000000, 1046.000000)">
                 <g id="编组-3" transform="translate(0.998143, 1.998143)">
                   <path
@@ -79,20 +80,23 @@ html.dark {
       background: rgba(#fff, 0.14);
     }
   }
+
   .v-HScroll-mouse {
     color: #999;
   }
 }
+
 .v-HScroll {
   position: absolute;
   z-index: 0;
   width: 40px;
   height: 100%;
-  left: calc(50%);
+  left: 30%;
   transform: translateX(-50%);
 
   &:hover {
     width: 100%;
+    left: 50%;
 
     .v-HScroll-slither {
       opacity: 1;
@@ -100,6 +104,7 @@ html.dark {
 
     .v-HScroll-mouse {
       opacity: 0;
+      transition: none; // 展开时图标瞬时隐藏，避免跳位过程闪现
     }
   }
 
@@ -135,12 +140,15 @@ html.dark {
       background-size: auto, 100%;
       background-position: calc(100% - 14px) center, left;
       background-repeat: no-repeat, repeat;
+
       &::-webkit-scrollbar {
         width: 40px;
       }
+
       &::-webkit-scrollbar-thumb {
         background: rgba(#000, 0.14);
       }
+
       &::-webkit-scrollbar-track {
         background: rgba(#000, 0.01);
       }
@@ -165,11 +173,9 @@ html.dark {
     border-radius: 12px 12px 9px 9px;
     color: #777;
     background-color: rgba(#888, 0.2);
-    background-image: linear-gradient(
-      to right,
-      rgba(#888, 0.4) var(--ratio),
-      transparent 0%
-    );
+    background-image: linear-gradient(to right,
+        rgba(#888, 0.4) var(--ratio),
+        transparent 0%);
     background-size: 100% 100%;
     background-position: left;
     transform: translateX(var(--mouseOffset));
