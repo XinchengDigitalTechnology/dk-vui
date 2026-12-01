@@ -91,7 +91,7 @@ html.dark {
   z-index: 0;
   width: 40px;
   height: 100%;
-  left: 30%;
+  left: 25%;
   transform: translateX(-50%);
 
   &:hover {
