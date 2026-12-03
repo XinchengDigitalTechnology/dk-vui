@@ -65,6 +65,6 @@ function pageChange({ type, currentPage: pageNum, pageSize, $event }) {
 .vxe-pager {
   position: relative;
   height: 40px;
-  z-index: 0;
+  z-index: 1;
 }
 </style>

@@ -89,14 +89,15 @@ html.dark {
 .v-HScroll {
   position: absolute;
   z-index: 0;
-  width: 40px;
+  // 热区覆盖整个分页栏，悬浮任意位置（分页控件除外）即可展开滚动条
+  width: 100%;
   height: 100%;
-  left: 25%;
+  left: calc(50%);
   transform: translateX(-50%);
 
   &:hover {
     width: 100%;
-    left: 50%;
+    z-index: 2;
 
     .v-HScroll-slither {
       opacity: 1;
